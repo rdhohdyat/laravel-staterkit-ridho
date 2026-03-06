@@ -7,7 +7,7 @@
         <div class="logo-text">
           <div style="font-size:15px;font-weight:800;color:var(--text);letter-spacing:-0.03em;">NexaDash</div>
           <div style="font-size:11px;color:var(--muted-light);">Starter Kit v2.0</div>
-        </div>
+        </div>  
       </div>
     </div>
     <nav style="flex:1;overflow-y:auto;padding:12px 10px;">
@@ -19,6 +19,14 @@
       </a>
 
       @if(auth()->user()->role === 'admin')
+
+      <div class="nav-popup-wrap" x-data="{ open: false }">
+        <a class="nav-item {{ request()->is('users') ? 'active' : '' }}" href="{{ url('users') }}">
+          <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          <span class="nav-label" style="flex:1;">Pengguna</span>
+        </a>
+      </div>
+
       <div class="nav-popup-wrap" x-data="{ open: false }">
         <a class="nav-item {{ request()->is('analytics') ? 'active' : '' }}" @click="open = !open" style="cursor:pointer;">
           <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 4-7"/></svg>
@@ -37,25 +45,7 @@
           <a class="nav-popup-item" href="{{ url('analytics') }}">Realtime</a>
         </div>
       </div>
-
-      <div class="nav-popup-wrap" x-data="{ open: false }">
-        <a class="nav-item {{ request()->is('users') ? 'active' : '' }}" @click="open = !open" style="cursor:pointer;">
-          <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-          <span class="nav-label" style="flex:1;">Pengguna</span>
-          <svg class="nav-arrow nav-label" :style="open && 'transform:rotate(180deg)'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
-        </a>
-        <div class="sub-item-group" x-show="open" x-transition.opacity.duration.200ms>
-          <a class="sub-item" href="{{ url('users') }}">Semua Pengguna</a>
-          <a class="sub-item" href="{{ url('users') }}">Peran</a>
-          <a class="sub-item" href="{{ url('users') }}">Izin</a>
-        </div>
-        <div class="nav-popup">
-          <div class="nav-popup-title">Pengguna</div>
-          <a class="nav-popup-item" href="{{ url('users') }}">Semua Pengguna</a>
-          <a class="nav-popup-item" href="{{ url('users') }}">Peran</a>
-          <a class="nav-popup-item" href="{{ url('users') }}">Izin</a>
-        </div>
-      </div>
+ 
       @endif
 
       <a class="nav-item {{ request()->is('orders') ? 'active' : '' }}" href="{{ url('orders') }}">
@@ -98,8 +88,12 @@
     </nav>
     <div style="padding:14px 18px;border-top:1px solid var(--border);">
       <div style="display:flex;align-items:center;gap:10px;">
-        <div class="avatar" style="width:34px;height:34px;background:linear-gradient(135deg,#059669,#10b981);color:white;font-size:12px;flex-shrink:0;">
-          {{ substr(auth()->user()->name, 0, 1) }}{{ substr(strrchr(auth()->user()->name, ' '), 1, 1) ?: '' }}
+        <div class="avatar" style="width:34px;height:34px;background:linear-gradient(135deg,#059669,#10b981);color:white;font-size:12px;flex-shrink:0;overflow:hidden;">
+          @if(auth()->user()->foto_profile)
+            <img src="{{ asset('storage/' . auth()->user()->foto_profile) }}" alt="Profile" style="width:100%;height:100%;object-fit:cover;">
+          @else
+            {{ substr(auth()->user()->name, 0, 1) }}{{ substr(strrchr(auth()->user()->name, ' '), 1, 1) ?: '' }}
+          @endif
         </div>
         <div class="sidebar-footer-text" style="flex:1;min-width:0;">
           <div style="font-size:13px;font-weight:700;color:var(--text);">{{ auth()->user()->name }}</div>
@@ -145,17 +139,19 @@
         <div style="width:1px;height:24px;background:var(--border);"></div>
         <div x-data="{ open: false }" style="position:relative;">
           <div @click="open = !open" style="display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:10px;cursor:pointer;transition:background 0.15s;" @mouseenter="$el.style.background='#f0fdf4'" @mouseleave="$el.style.background=''">
-            <div class="avatar" style="width:30px;height:30px;background:linear-gradient(135deg,#059669,#10b981);color:white;font-size:11px;">
-              {{ substr(auth()->user()->name, 0, 1) }}{{ substr(strrchr(auth()->user()->name, ' '), 1, 1) ?: '' }}
+            <div class="avatar" style="width:30px;height:30px;background:linear-gradient(135deg,#059669,#10b981);color:white;font-size:11px;overflow:hidden;">
+              @if(auth()->user()->foto_profile)
+                <img src="{{ asset('storage/' . auth()->user()->foto_profile) }}" alt="Profile" style="width:100%;height:100%;object-fit:cover;">
+              @else
+                {{ substr(auth()->user()->name, 0, 1) }}{{ substr(strrchr(auth()->user()->name, ' '), 1, 1) ?: '' }}
+              @endif
             </div>
             <span style="font-size:13px;font-weight:600;color:var(--text);">{{ auth()->user()->name }}</span>
             <svg :style="open && 'transform:rotate(180deg)'" style="transition:transform 0.2s;" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
           </div>
           <div x-show="open" @click.outside="open = false" x-transition class="dropdown" style="width:200px;">
             <a class="dropdown-item" href="{{ url('settings') }}"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profil Saya</a>
-            <a class="dropdown-item" href="{{ url('settings') }}"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>Pengaturan</a>
-            <div style="height:1px;background:var(--border);margin:4px 0;"></div>
-                <a class="dropdown-item" style="color:#ef4444;" @click.prevent="$dispatch('open-alert-logout')">
+                <a class="dropdown-item" @click.prevent="$dispatch('open-alert-logout')">
                     <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>Keluar
                 </a>
           </div>

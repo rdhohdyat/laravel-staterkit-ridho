@@ -136,7 +136,8 @@
             <p style="font-size:11px;color:var(--muted-light);margin-top:6px;">Avatar grup bertumpuk</p>
         </div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
         <div class="card" style="padding:22px;">
             <div style="font-size:15px;font-weight:700;margin-bottom:16px;">Unggah File</div>
             <div class="upload-zone">
@@ -158,5 +159,16 @@
                 <span class="kw">const</span> data = <span class="kw">await</span> response.json();
             </div>
         </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="card anim anim-4" style="padding:22px;">
+        <div style="font-size:15px;font-weight:700;margin-bottom:16px;">Status Pemuatan (Skeleton)</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:10px;"><div class="skeleton" style="width:36px;height:36px;border-radius:50%;flex-shrink:0;"></div><div style="flex:1;"><div class="skeleton" style="height:12px;width:60%;margin-bottom:6px;"></div><div class="skeleton" style="height:10px;width:40%;"></div></div></div>
+          <div style="display:flex;align-items:center;gap:10px;"><div class="skeleton" style="width:36px;height:36px;border-radius:50%;flex-shrink:0;"></div><div style="flex:1;"><div class="skeleton" style="height:12px;width:75%;margin-bottom:6px;"></div><div class="skeleton" style="height:10px;width:50%;"></div></div></div>
+          <div class="skeleton" style="height:36px;width:100%;border-radius:10px;margin-top:4px;"></div>
+        </div>
+      </div>
     </div>
 @endsection

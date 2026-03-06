@@ -5,10 +5,23 @@
 @section('page_title', 'Dashboard')
 
 @section('content')
+@php
+    $hour = date('H');
+    if ($hour >= 5 && $hour < 12) {
+        $greeting = 'Selamat pagi';
+    } elseif ($hour >= 12 && $hour < 15) {
+        $greeting = 'Selamat siang';
+    } elseif ($hour >= 15 && $hour < 18) {
+        $greeting = 'Selamat sore';
+    } else {
+        $greeting = 'Selamat malam';
+    }
+@endphp
+
 <div class="anim" style="margin-bottom:24px;">
-      <h1 style="font-size:22px;font-weight:800;color:var(--text);letter-spacing:-0.03em;">Selamat pagi, Ridho 👋</h1>
-      <p style="color:var(--muted);font-size:14px;margin-top:4px;">Berikut adalah apa yang terjadi dengan platform Anda hari ini.</p>
-    </div>
+    <h1 style="font-size:22px;font-weight:800;color:var(--text);letter-spacing:-0.03em;">{{ $greeting }}, {{ explode(' ', auth()->user()->name)[1] }} 👋</h1>
+    <p style="color:var(--muted);font-size:14px;margin-top:4px;">Berikut adalah apa yang terjadi dengan platform Anda hari ini.</p>
+</div>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px;">
       <div class="card anim anim-1" style="padding:20px;">
@@ -104,45 +117,6 @@
           </div>
         </div>
         <div id="lineChart"></div>
-      </div>
-    </div>
-
-    <!-- Quick Actions + Skeleton -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-      <div class="card anim anim-3" style="padding:22px;">
-        <div style="font-size:15px;font-weight:700;margin-bottom:16px;">Tindakan Cepat</div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button @click="modal = true" class="btn btn-primary"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Pengguna Baru</button>
-          <button class="btn btn-secondary"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Ekspor</button>
-          <button class="btn btn-success"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>Laporan</button>
-          <button class="btn btn-danger"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>Hapus Cache</button>
-        </div>
-      </div>
-      <div class="card anim anim-4" style="padding:22px;">
-        <div style="font-size:15px;font-weight:700;margin-bottom:16px;">Status Pemuatan (Skeleton)</div>
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div style="display:flex;align-items:center;gap:10px;"><div class="skeleton" style="width:36px;height:36px;border-radius:50%;flex-shrink:0;"></div><div style="flex:1;"><div class="skeleton" style="height:12px;width:60%;margin-bottom:6px;"></div><div class="skeleton" style="height:10px;width:40%;"></div></div></div>
-          <div style="display:flex;align-items:center;gap:10px;"><div class="skeleton" style="width:36px;height:36px;border-radius:50%;flex-shrink:0;"></div><div style="flex:1;"><div class="skeleton" style="height:12px;width:75%;margin-bottom:6px;"></div><div class="skeleton" style="height:10px;width:50%;"></div></div></div>
-          <div class="skeleton" style="height:36px;width:100%;border-radius:10px;margin-top:4px;"></div>
-        </div>
-      </div>
-    </div>
-
-    <div x-show="modal" x-transition.opacity.duration.200ms class="modal-overlay" @click.self="modal = false" x-cloak>
-      <div class="modal-box" @click.stop>
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;">
-          <div><h3 style="font-size:17px;font-weight:800;letter-spacing:-0.02em;">Tambah Pengguna Baru</h3><p style="font-size:13px;color:var(--muted);margin-top:3px;">Isi detail untuk membuat pengguna baru.</p></div>
-          <button @click="modal = false" class="btn btn-icon btn-secondary" style="margin-top:-4px;"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:14px;">
-          <div><label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px;">Nama Lengkap</label><div class="input-wrap"><svg class="i-left" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input type="text" class="form-input has-left" placeholder="John Doe"/></div></div>
-          <div><label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px;">Email</label><div class="input-wrap"><svg class="i-left" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><input type="email" class="form-input has-left" placeholder="john@example.com"/></div></div>
-          <div><label style="font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px;">Peran</label><div class="input-wrap"><svg class="i-left" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><select class="form-input has-left"><option>Pilih peranâ€¦</option><option>Admin</option><option>Editor</option><option>Viewer</option></select></div></div>
-        </div>
-        <div style="display:flex;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--border);">
-          <button @click="modal = false" class="btn btn-secondary" style="flex:1;justify-content:center;">Batal</button>
-          <button @click="modal = false" class="btn btn-primary" style="flex:1;justify-content:center;"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Buat Pengguna</button>
-        </div>
       </div>
     </div>
 @endsection
