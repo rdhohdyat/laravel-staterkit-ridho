@@ -11,28 +11,29 @@
       </div>
     </div>
     <nav style="flex:1;overflow-y:auto;padding:12px 10px;">
-      <span class="section-label">Main Menu</span>
+      <span class="section-label">Menu Utama</span>
 
       <a class="nav-item {{ request()->is('dashboard') ? 'active' : '' }}" href="{{ url('dashboard') }}">
         <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         <span class="nav-label">Dashboard</span>
       </a>
 
+      @if(auth()->user()->role === 'admin')
       <div class="nav-popup-wrap" x-data="{ open: false }">
         <a class="nav-item {{ request()->is('analytics') ? 'active' : '' }}" @click="open = !open" style="cursor:pointer;">
           <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 4-7"/></svg>
-          <span class="nav-label" style="flex:1;">Analytics</span>
+          <span class="nav-label" style="flex:1;">Analitik</span>
           <svg class="nav-arrow nav-label" :style="open && 'transform:rotate(180deg)'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
         </a>
         <div class="sub-item-group" x-show="open" x-transition.opacity.duration.200ms>
-          <a class="sub-item" href="{{ url('analytics') }}">Overview</a>
-          <a class="sub-item" href="{{ url('analytics') }}">Reports</a>
+          <a class="sub-item" href="{{ url('analytics') }}">Ikhtisar</a>
+          <a class="sub-item" href="{{ url('analytics') }}">Laporan</a>
           <a class="sub-item" href="{{ url('analytics') }}">Realtime</a>
         </div>
         <div class="nav-popup">
-          <div class="nav-popup-title">Analytics</div>
-          <a class="nav-popup-item" href="{{ url('analytics') }}">Overview</a>
-          <a class="nav-popup-item" href="{{ url('analytics') }}">Reports</a>
+          <div class="nav-popup-title">Analitik</div>
+          <a class="nav-popup-item" href="{{ url('analytics') }}">Ikhtisar</a>
+          <a class="nav-popup-item" href="{{ url('analytics') }}">Laporan</a>
           <a class="nav-popup-item" href="{{ url('analytics') }}">Realtime</a>
         </div>
       </div>
@@ -40,64 +41,69 @@
       <div class="nav-popup-wrap" x-data="{ open: false }">
         <a class="nav-item {{ request()->is('users') ? 'active' : '' }}" @click="open = !open" style="cursor:pointer;">
           <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-          <span class="nav-label" style="flex:1;">Users</span>
+          <span class="nav-label" style="flex:1;">Pengguna</span>
           <svg class="nav-arrow nav-label" :style="open && 'transform:rotate(180deg)'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
         </a>
         <div class="sub-item-group" x-show="open" x-transition.opacity.duration.200ms>
-          <a class="sub-item" href="{{ url('users') }}">All Users</a>
-          <a class="sub-item" href="{{ url('users') }}">Roles</a>
-          <a class="sub-item" href="{{ url('users') }}">Permissions</a>
+          <a class="sub-item" href="{{ url('users') }}">Semua Pengguna</a>
+          <a class="sub-item" href="{{ url('users') }}">Peran</a>
+          <a class="sub-item" href="{{ url('users') }}">Izin</a>
         </div>
         <div class="nav-popup">
-          <div class="nav-popup-title">Users</div>
-          <a class="nav-popup-item" href="{{ url('users') }}">All Users</a>
-          <a class="nav-popup-item" href="{{ url('users') }}">Roles</a>
-          <a class="nav-popup-item" href="{{ url('users') }}">Permissions</a>
+          <div class="nav-popup-title">Pengguna</div>
+          <a class="nav-popup-item" href="{{ url('users') }}">Semua Pengguna</a>
+          <a class="nav-popup-item" href="{{ url('users') }}">Peran</a>
+          <a class="nav-popup-item" href="{{ url('users') }}">Izin</a>
         </div>
       </div>
+      @endif
 
       <a class="nav-item {{ request()->is('orders') ? 'active' : '' }}" href="{{ url('orders') }}">
         <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-        <span class="nav-label" style="flex:1;">Orders</span>
+        <span class="nav-label" style="flex:1;">Pesanan</span>
         <span class="nav-badge nav-label">12</span>
       </a>
 
 
-      <span class="section-label" style="margin-top:4px;">Interface</span>
+      @if(auth()->user()->role === 'admin')
+      <span class="section-label" style="margin-top:4px;">Antarmuka</span>
 
       <a class="nav-item {{ request()->is('components') ? 'active' : '' }}" href="{{ url('components') }}">
         <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2l9 4.5v9L12 20l-9-4.5v-9L12 2z"/><path d="M12 2v18M3 6.5l9 4.5 9-4.5"/></svg>
-        <span class="nav-label">UI Components</span>
+        <span class="nav-label">Komponen UI</span>
       </a>
 
       <a class="nav-item {{ request()->is('demo-components') ? 'active' : '' }}" href="{{ url('demo-components') }}">
         <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="18" rx="1.5"/><rect x="10" y="3" width="5" height="12" rx="1.5"/><rect x="17" y="3" width="5" height="15" rx="1.5"/></svg>
-        <span class="nav-label" style="flex:1;">Demo Components</span>
+        <span class="nav-label" style="flex:1;">Demo Komponen</span>
       </a>
 
       <a class="nav-item {{ request()->is('forms') ? 'active' : '' }}" href="{{ url('forms') }}">
         <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-        <span class="nav-label">Forms</span>
+        <span class="nav-label">Formulir</span>
       </a>
 
       <a class="nav-item {{ request()->is('pricing') ? 'active' : '' }}" href="{{ url('pricing') }}">
         <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-        <span class="nav-label">Pricing</span>
+        <span class="nav-label">Harga</span>
       </a>
+      @endif
 
-      <span class="section-label" style="margin-top:4px;">Account</span>
+      <span class="section-label" style="margin-top:4px;">Akun</span>
 
       <a class="nav-item {{ request()->is('settings') ? 'active' : '' }}" href="{{ url('settings') }}">
         <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
-        <span class="nav-label">Settings</span>
+        <span class="nav-label">Pengaturan</span>
       </a>
     </nav>
     <div style="padding:14px 18px;border-top:1px solid var(--border);">
       <div style="display:flex;align-items:center;gap:10px;">
-        <div class="avatar" style="width:34px;height:34px;background:linear-gradient(135deg,#059669,#10b981);color:white;font-size:12px;flex-shrink:0;">JD</div>
+        <div class="avatar" style="width:34px;height:34px;background:linear-gradient(135deg,#059669,#10b981);color:white;font-size:12px;flex-shrink:0;">
+          {{ substr(auth()->user()->name, 0, 1) }}{{ substr(strrchr(auth()->user()->name, ' '), 1, 1) ?: '' }}
+        </div>
         <div class="sidebar-footer-text" style="flex:1;min-width:0;">
-          <div style="font-size:13px;font-weight:700;color:var(--text);">John Doe</div>
-          <div style="font-size:11px;color:var(--muted-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">john@nexadash.io</div>
+          <div style="font-size:13px;font-weight:700;color:var(--text);">{{ auth()->user()->name }}</div>
+          <div style="font-size:11px;color:var(--muted-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ auth()->user()->email }}</div>
         </div>
         <a href="{{ url('settings') }}" class="btn btn-icon btn-secondary sidebar-footer-text" style="padding:6px;">
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
@@ -114,13 +120,13 @@
         <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
       </button>
       <div class="breadcrumb">
-        <a href="{{ url('dashboard') }}">Home</a>
+        <a href="{{ url('dashboard') }}">Beranda</a>
         <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
-        <span class="current">@yield('page_title', 'Dashboard')</span>
+        <span class="current">@yield('page_title', 'Dasbor')</span>
       </div>
       <div class="input-wrap" style="flex:1;max-width:280px;margin-left:auto;">
         <svg class="i-left" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input type="text" class="form-input has-left" placeholder="Search..."/>
+        <input type="text" class="form-input has-left" placeholder="Cari..."/>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
         <div x-data="{ open: false }" style="position:relative;">
@@ -129,25 +135,29 @@
             <span class="notif-dot"></span>
           </button>
           <div x-show="open" @click.outside="open = false" x-transition class="dropdown" style="width:280px;">
-            <div style="padding:10px 14px;font-size:14px;font-weight:700;">Notifications</div>
+            <div style="padding:10px 14px;font-size:14px;font-weight:700;">Notifikasi</div>
             <div style="height:1px;background:var(--border);margin:0 8px;"></div>
-            <a class="dropdown-item" style="margin-top:4px;"><div style="width:8px;height:8px;background:#059669;border-radius:50%;flex-shrink:0;"></div><div><p style="font-size:13px;font-weight:500;">New user registered</p><p style="font-size:11px;color:var(--muted-light);margin-top:1px;">2 min ago</p></div></a>
-            <a class="dropdown-item"><div style="width:8px;height:8px;background:#f97316;border-radius:50%;flex-shrink:0;"></div><div><p style="font-size:13px;font-weight:500;">Order #1042 completed</p><p style="font-size:11px;color:var(--muted-light);margin-top:1px;">18 min ago</p></div></a>
-            <a class="dropdown-item"><div style="width:8px;height:8px;background:#ef4444;border-radius:50%;flex-shrink:0;"></div><div><p style="font-size:13px;font-weight:500;">Payment #893 failed</p><p style="font-size:11px;color:var(--muted-light);margin-top:1px;">3 hours ago</p></div></a>
+            <a class="dropdown-item" style="margin-top:4px;"><div style="width:8px;height:8px;background:#059669;border-radius:50%;flex-shrink:0;"></div><div><p style="font-size:13px;font-weight:500;">Pengguna baru terdaftar</p><p style="font-size:11px;color:var(--muted-light);margin-top:1px;">2 menit yang lalu</p></div></a>
+            <a class="dropdown-item"><div style="width:8px;height:8px;background:#f97316;border-radius:50%;flex-shrink:0;"></div><div><p style="font-size:13px;font-weight:500;">Pesanan #1042 selesai</p><p style="font-size:11px;color:var(--muted-light);margin-top:1px;">18 menit yang lalu</p></div></a>
+            <a class="dropdown-item"><div style="width:8px;height:8px;background:#ef4444;border-radius:50%;flex-shrink:0;"></div><div><p style="font-size:13px;font-weight:500;">Pembayaran #893 gagal</p><p style="font-size:11px;color:var(--muted-light);margin-top:1px;">3 jam yang lalu</p></div></a>
           </div>
         </div>
         <div style="width:1px;height:24px;background:var(--border);"></div>
         <div x-data="{ open: false }" style="position:relative;">
           <div @click="open = !open" style="display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:10px;cursor:pointer;transition:background 0.15s;" @mouseenter="$el.style.background='#f0fdf4'" @mouseleave="$el.style.background=''">
-            <div class="avatar" style="width:30px;height:30px;background:linear-gradient(135deg,#059669,#10b981);color:white;font-size:11px;">JD</div>
-            <span style="font-size:13px;font-weight:600;color:var(--text);">John Doe</span>
+            <div class="avatar" style="width:30px;height:30px;background:linear-gradient(135deg,#059669,#10b981);color:white;font-size:11px;">
+              {{ substr(auth()->user()->name, 0, 1) }}{{ substr(strrchr(auth()->user()->name, ' '), 1, 1) ?: '' }}
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--text);">{{ auth()->user()->name }}</span>
             <svg :style="open && 'transform:rotate(180deg)'" style="transition:transform 0.2s;" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
           </div>
           <div x-show="open" @click.outside="open = false" x-transition class="dropdown" style="width:200px;">
-            <a class="dropdown-item" href="{{ url('settings') }}"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My Profile</a>
-            <a class="dropdown-item" href="{{ url('settings') }}"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>Settings</a>
+            <a class="dropdown-item" href="{{ url('settings') }}"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profil Saya</a>
+            <a class="dropdown-item" href="{{ url('settings') }}"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>Pengaturan</a>
             <div style="height:1px;background:var(--border);margin:4px 0;"></div>
-            <a class="dropdown-item" style="color:#ef4444;"><svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>Logout</a>
+                <a class="dropdown-item" style="color:#ef4444;" @click.prevent="$dispatch('open-alert-logout')">
+                    <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>Keluar
+                </a>
           </div>
         </div>
       </div>

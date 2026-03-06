@@ -21,21 +21,22 @@
     x-on:open-modal-{{ $id }}.window="show = true"
     x-on:close-modal-{{ $id }}.window="show = false"
     x-on:keydown.escape.window="show = false"
-    style="display: none; position: fixed; inset: 0; z-index: 100000; overflow-y: auto;"
+    style="display: none; position: fixed; inset: 0; z-index: 100000;"
     role="dialog"
     aria-modal="true"
 >
+    <!-- Overlay with centering -->
     <div 
         x-show="show"
+        class="modal-overlay"
+        @click="show = false"
         x-transition:enter="transition ease-out duration-300"
         x-transition:enter-start="opacity-0"
         x-transition:enter-end="opacity-100"
         x-transition:leave="transition ease-in duration-200"
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
-        @click="show = false"
-        style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); z-index: 100000;"
-    ></div>
+    >
 
     <div 
         x-show="show"
@@ -45,7 +46,7 @@
         x-transition:leave="transition ease-in duration-200"
         x-transition:leave-start="opacity-100 scale-100 translate-y-0"
         x-transition:leave-end="opacity-0 scale-95 translate-y-4"
-        style="position: relative; margin: 40px auto; width: 90%; {{ $sizeClasses }} background: white; border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); border: 1px solid var(--border); overflow: hidden; z-index: 100001;"
+        style="position: relative; width: 90%; {{ $sizeClasses }} background: white; border-radius: 32px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); border: 1px solid var(--border); overflow: hidden; z-index: 100001;"
     >
         @if($title || $slot->hasActualContent() || isset($header))
             <div style="padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;">
