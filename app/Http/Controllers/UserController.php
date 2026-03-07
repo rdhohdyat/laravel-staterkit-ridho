@@ -33,7 +33,11 @@ class UserController extends Controller
 
         $users = $query->latest()->paginate(10)->withQueryString();
 
-        return view('users.index', compact('users'));
+        $totalUsers = User::count();
+        $activeUsers = User::where('status', 'active')->count();
+        $inactiveUsers = User::where('status', 'inactive')->count();
+
+        return view('users.index', compact('users', 'totalUsers', 'activeUsers', 'inactiveUsers'));
     }
 
     public function store(Request $request)
@@ -91,7 +95,6 @@ class UserController extends Controller
             'password' => ['required', 'current_password'],
         ]);
 
-        // Prevent self-deletion if needed
         if (auth()->id() === $user->id) {
             return redirect()->back()->with('error', 'Anda tidak dapat menghapus akun Anda sendiri.');
         }

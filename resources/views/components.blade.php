@@ -46,7 +46,7 @@
                 <span class="tag" style="background:var(--brand-light);color:var(--brand);">React</span>
                 <span class="tag" style="background:#fff7ed;color:#f97316;">Node.js</span>
                 <span class="tag" style="background:#f5f3ff;color:#7c3aed;">Python</span>
-                <span class="tag" style="background:#f0fdf4;color:#16a34a;">MongoDB</span>
+                <span class="tag" style="background:var(--brand-light);color:#16a34a;">MongoDB</span>
                 <span class="tag" style="background:#f1f5f9;color:#475569;">Tailwind</span>
             </div>
         </div>
@@ -87,7 +87,7 @@
                     <p style="font-size:12px;color:#3b82f6;margin-top:1px;">Akun Anda telah berhasil diverifikasi.</p>
                 </div>
             </div>
-            <div style="display:flex;gap:10px;padding:13px 14px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;">
+            <div style="display:flex;gap:10px;padding:13px 14px;border-radius:12px;background:var(--brand-light);border:1px solid #bbf7d0;">
                 <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="#22c55e" stroke-width="2" style="flex-shrink:0;margin-top:1px;"><path d="M20 7l-8 8-4-4"/></svg>
                 <div>
                     <p style="font-size:13px;font-weight:600;color:#166534;">Sukses</p>
@@ -126,7 +126,7 @@
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
                 <div class="avatar" style="width:36px;height:36px;background:var(--brand-light);color:var(--brand);font-size:13px;">JD</div>
                 <div class="avatar" style="width:36px;height:36px;background:#fff7ed;color:#f97316;font-size:13px;">MK</div>
-                <div class="avatar" style="width:36px;height:36px;background:#f0fdf4;color:#16a34a;font-size:13px;">AL</div>
+                <div class="avatar" style="width:36px;height:36px;background:var(--brand-light);color:#16a34a;font-size:13px;">AL</div>
             </div>
             <div style="display:flex;">
                 <div class="avatar" style="width:32px;height:32px;background:var(--brand-light);color:var(--brand);font-size:11px;border:2px solid white;z-index:4;">JD</div>

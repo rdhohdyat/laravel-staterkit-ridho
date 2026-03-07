@@ -8,7 +8,7 @@
 @php
     $configs = [
         'success' => [
-            'bg' => '#f0fdf4',
+            'bg' => 'var(--brand-light)',
             'icon_bg' => '#dcfce7',
             'icon_color' => '#16a34a',
             'btn_primary' => 'background: #16a34a; color: white;',

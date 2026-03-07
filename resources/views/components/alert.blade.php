@@ -15,7 +15,7 @@
             'icon' => '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>'
         ],
         'success' => [
-            'bg' => '#f0fdf4',
+            'bg' => 'var(--brand-light)',
             'border' => '#bbf7d0',
             'icon_color' => '#22c55e',
             'title_color' => '#166534',

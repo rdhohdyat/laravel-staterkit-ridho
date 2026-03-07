@@ -69,7 +69,7 @@
         </div>
 
         @isset($footer)
-            <div style="padding: 16px 22px; background: #f9fafb; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px;">
+            <div style="padding: 16px 22px; background: var(--bg); border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px;">
                 {{ $footer }}
             </div>
         @endisset

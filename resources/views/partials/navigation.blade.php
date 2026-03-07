@@ -1,7 +1,7 @@
   <aside class="sidebar" :class="collapsed && 'collapsed'">
     <div style="padding:20px 18px 14px;border-bottom:1px solid var(--border);">
       <div style="display:flex;align-items:center;gap:10px;">
-        <div style="width:36px;height:36px;background:#059669;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(5,150,105,0.3);">
+        <div style="width:36px;height:36px;background:var(--brand);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(5,150,105,0.3);">
           <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" stroke-width="2.2" stroke-linejoin="round"/></svg>
         </div>
         <div class="logo-text">
@@ -88,7 +88,7 @@
     </nav>
     <div style="padding:14px 18px;border-top:1px solid var(--border);">
       <div style="display:flex;align-items:center;gap:10px;">
-        <div class="avatar" style="width:34px;height:34px;background:linear-gradient(135deg,#059669,#10b981);color:white;font-size:12px;flex-shrink:0;overflow:hidden;">
+        <div class="avatar" style="width:34px;height:34px;background:linear-gradient(135deg,var(--brand),var(--brand-mid));color:white;font-size:12px;flex-shrink:0;overflow:hidden;">
           @if(auth()->user()->foto_profile)
             <img src="{{ asset('storage/' . auth()->user()->foto_profile) }}" alt="Profile" style="width:100%;height:100%;object-fit:cover;">
           @else
@@ -114,7 +114,7 @@
         <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
       </button>
       <div class="breadcrumb">
-        <a href="{{ url('dashboard') }}">Beranda</a>
+        <a style="color:var(--text); text-decoration:none;" href="{{ url('dashboard') }}">Beranda</a>
         <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
         <span class="current">@yield('page_title', 'Dasbor')</span>
       </div>
@@ -131,15 +131,15 @@
           <div x-show="open" @click.outside="open = false" x-transition class="dropdown" style="width:280px;">
             <div style="padding:10px 14px;font-size:14px;font-weight:700;">Notifikasi</div>
             <div style="height:1px;background:var(--border);margin:0 8px;"></div>
-            <a class="dropdown-item" style="margin-top:4px;"><div style="width:8px;height:8px;background:#059669;border-radius:50%;flex-shrink:0;"></div><div><p style="font-size:13px;font-weight:500;">Pengguna baru terdaftar</p><p style="font-size:11px;color:var(--muted-light);margin-top:1px;">2 menit yang lalu</p></div></a>
+            <a class="dropdown-item" style="margin-top:4px;"><div style="width:8px;height:8px;background:var(--brand);border-radius:50%;flex-shrink:0;"></div><div><p style="font-size:13px;font-weight:500;">Pengguna baru terdaftar</p><p style="font-size:11px;color:var(--muted-light);margin-top:1px;">2 menit yang lalu</p></div></a>
             <a class="dropdown-item"><div style="width:8px;height:8px;background:#f97316;border-radius:50%;flex-shrink:0;"></div><div><p style="font-size:13px;font-weight:500;">Pesanan #1042 selesai</p><p style="font-size:11px;color:var(--muted-light);margin-top:1px;">18 menit yang lalu</p></div></a>
             <a class="dropdown-item"><div style="width:8px;height:8px;background:#ef4444;border-radius:50%;flex-shrink:0;"></div><div><p style="font-size:13px;font-weight:500;">Pembayaran #893 gagal</p><p style="font-size:11px;color:var(--muted-light);margin-top:1px;">3 jam yang lalu</p></div></a>
           </div>
         </div>
         <div style="width:1px;height:24px;background:var(--border);"></div>
         <div x-data="{ open: false }" style="position:relative;">
-          <div @click="open = !open" style="display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:10px;cursor:pointer;transition:background 0.15s;" @mouseenter="$el.style.background='#f0fdf4'" @mouseleave="$el.style.background=''">
-            <div class="avatar" style="width:30px;height:30px;background:linear-gradient(135deg,#059669,#10b981);color:white;font-size:11px;overflow:hidden;">
+          <div @click="open = !open" style="display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:10px;cursor:pointer;transition:background 0.15s;" @mouseenter="$el.style.background='var(--brand-light)'" @mouseleave="$el.style.background=''">
+            <div class="avatar" style="width:30px;height:30px;background:linear-gradient(135deg,var(--brand),var(--brand-mid));color:white;font-size:11px;overflow:hidden;">
               @if(auth()->user()->foto_profile)
                 <img src="{{ asset('storage/' . auth()->user()->foto_profile) }}" alt="Profile" style="width:100%;height:100%;object-fit:cover;">
               @else

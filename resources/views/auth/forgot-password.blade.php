@@ -20,7 +20,7 @@
 
     @if (session('success'))
         <div
-            style="margin-bottom:20px;padding:12px 16px;background:#ecfdf5;border:1px solid #10b981;border-radius:10px;color:#065f46;font-size:14px;display:flex;align-items:center;gap:10px;">
+            style="margin-bottom:20px;padding:12px 16px;background:var(--brand-light);border:1px solid var(--brand-mid);border-radius:10px;color:#065f46;font-size:14px;display:flex;align-items:center;gap:10px;">
             <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path d="M5 13l4 4L19 7" />
             </svg>

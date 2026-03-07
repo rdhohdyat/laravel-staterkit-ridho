@@ -3,26 +3,26 @@
 @section('page_title', 'Pengaturan')
 
 @section('content')
-    <div style="margin-bottom:24px;">
+    <div class="anim" style="margin-bottom:24px;">
         <h1 style="font-size:22px;font-weight:800;letter-spacing:-0.03em;">Pengaturan</h1>
         <p style="color:var(--muted);font-size:14px;margin-top:4px;">Kelola akun dan preferensi Anda.</p>
     </div>
 
     @if(session('success'))
-        <div style="margin-bottom:20px;padding:12px 16px;background:#ecfdf5;border:1px solid #10b981;border-radius:10px;color:#065f46;font-size:14px;display:flex;align-items:center;gap:10px;">
+        <div style="margin-bottom:20px;padding:12px 16px;background:var(--brand-light);border:1px solid var(--brand-mid);border-radius:10px;color:#065f46;font-size:14px;display:flex;align-items:center;gap:10px;">
             <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
             {{ session('success') }}
         </div>
     @endif
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div class="anim" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
         <!-- Profile -->
         <div class="card" style="padding:22px;">
             <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Informasi Profil</div>
             <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">Perbarui detail pribadi Anda.</p>
             
             <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
-                <div class="avatar" style="width:60px;height:60px;background:linear-gradient(135deg,#059669,#10b981);color:white;font-size:18px;font-weight:700;overflow:hidden;">
+                <div class="avatar" style="width:60px;height:60px;background:linear-gradient(135deg,var(--brand),var(--brand-mid));color:white;font-size:18px;font-weight:700;overflow:hidden;">
                     @if($user->foto_profile)
                         <img src="{{ asset('storage/' . $user->foto_profile) }}" alt="Profile" style="width:100%;height:100%;object-fit:cover;">
                     @else
