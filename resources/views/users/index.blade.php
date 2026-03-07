@@ -5,13 +5,23 @@
 @section('page_title', 'Pengguna')
 
 @section('content')
+@push('styles')
+<style>
+  .users-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 14px; }
+  .users-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+  .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
+  @media (max-width: 768px) {
+    .users-stats-grid { grid-template-columns: 1fr; }
+  }
+</style>
+@endpush
     <div x-data="{ 
                               modalCreate: false, 
                               modalEdit: false, 
                               modalDelete: false,
                               currentUser: { id: '', name: '', email: '', role: '', status: '', bio: '' }
                           }">
-        <div class="anim" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+        <div class="anim users-header">
             <div>
                 <h1 style="font-size:22px;font-weight:800;letter-spacing:-0.03em;">Pengguna</h1>
                 <p style="color:var(--muted);font-size:14px;margin-top:4px;">Kelola pengguna platform Anda.</p>
@@ -43,7 +53,7 @@
             </div>
         @endif
 
-        <div class="anim" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;">
+        <div class="anim users-stats-grid">
             <div class="card" style="padding:20px;display:flex;align-items:center;gap:14px;">
                 <div class="stat-icon" style="background:#eff6ff;">
                     <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#3b82f6" stroke-width="2">
@@ -118,7 +128,8 @@
                     </select>
                 </div>
             </form>
-            <table style="width:100%;border-collapse:collapse;">
+            <div class="table-responsive">
+            <table style="width:100%;border-collapse:collapse;min-width:700px;">
                 <thead>
                     <tr style="border-bottom:1px solid var(--border);background:var(--bg);">
                         <th
@@ -211,6 +222,7 @@
                     @endforelse
                 </tbody>
             </table>
+            </div>
             <div style="padding:14px 20px;border-top:1px solid var(--border);">
                 {{ $users->links('vendor.pagination.dash-simple') }}
             </div>

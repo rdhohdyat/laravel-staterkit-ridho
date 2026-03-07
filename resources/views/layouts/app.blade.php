@@ -15,12 +15,15 @@
     @stack('styles')
 </head>
 
-<body>
+<body :data-theme="darkMode ? 'dark' : 'light'" x-data="{ 
+          darkMode: localStorage.getItem('theme-dark') === 'true' 
+      }" x-init="$watch('darkMode', val => localStorage.setItem('theme-dark', val))">
     <div class="layout" x-data="{ 
         collapsed: localStorage.getItem('sidebar-collapsed') === 'true', 
+        mobileOpen: false,
         modal: false 
      }" x-init="$watch('collapsed', value => localStorage.setItem('sidebar-collapsed', value))"
-        @keydown.escape.window="modal = false">
+        @keydown.escape.window="modal = false; mobileOpen = false">
         <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
             @include('partials.navigation')
 

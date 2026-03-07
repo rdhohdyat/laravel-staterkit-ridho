@@ -2,6 +2,16 @@
 
 @section('title', 'Dashboard — NexaDash')
 
+@push('styles')
+<style>
+  .dashboard-grid-1 { display: grid; grid-template-columns: 1fr 320px; }
+  .dashboard-grid-2 { display: grid; grid-template-columns: 1fr 1.6fr; }
+  @media (max-width: 992px) {
+    .dashboard-grid-1, .dashboard-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+@endpush
+
 @section('page_title', 'Dashboard')
 
 @section('content')
@@ -19,7 +29,7 @@
 @endphp
 
 <div class="anim" style="margin-bottom:24px;">
-    <h1 style="font-size:22px;font-weight:800;color:var(--text);letter-spacing:-0.03em;">{{ $greeting }}, {{ explode(' ', auth()->user()->name)[1] }} 👋</h1>
+    <h1 style="font-size:22px;font-weight:800;color:var(--text);letter-spacing:-0.03em;">{{ $greeting }}, {{ explode(' ', auth()->user()->name)[0] }} 👋</h1>
     <p style="color:var(--muted);font-size:14px;margin-top:4px;">Berikut adalah apa yang terjadi dengan platform Anda hari ini.</p>
 </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px;">
@@ -62,11 +72,11 @@
     </div>
 
     <!-- Chart + Activity -->
-    <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;margin-bottom:20px;">
+    <div class="dashboard-grid-1" style="gap:16px;margin-bottom:20px;">
       <div class="card anim anim-2" style="padding:22px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px;">
           <div><div style="font-size:15px;font-weight:700;">Ikhtisar Pendapatan</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">7 bulan terakhir</div></div>
-          <select class="form-input" style="width:auto;padding:7px 12px;font-size:12px;background:white;"><option>Bulanan</option><option>Mingguan</option></select>
+          <select class="form-input" style="width:auto;padding:7px 12px;font-size:12px;"><option>Bulanan</option><option>Mingguan</option></select>
         </div>
         <div id="revenueChart"></div>
       </div>
@@ -82,8 +92,8 @@
       </div>
     </div>
 
-    <!-- â•â•â•â•â•â•â•â•â•â• NEW CHARTS ROW â•â•â•â•â•â•â•â•â•â• -->
-    <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:16px;margin-bottom:20px;">
+    <!-- ═══ NEW CHARTS ROW ═══ -->
+    <div class="dashboard-grid-2" style="gap:16px;margin-bottom:20px;">
 
       <!-- Donut Chart: Traffic Sources -->
       <div class="card anim anim-3" style="padding:22px;">
@@ -105,7 +115,7 @@
 
       <!-- Line Chart: User Growth -->
       <div class="card anim anim-4" style="padding:22px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px;">
           <div>
             <div style="font-size:15px;font-weight:700;">Pertumbuhan Pengguna</div>
             <div style="font-size:12px;color:var(--muted);margin-top:2px;">Pengguna baru & kembali, 12 bulan terakhir</div>

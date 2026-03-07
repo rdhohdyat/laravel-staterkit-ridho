@@ -62,7 +62,7 @@
         x-transition:enter="transition ease-out duration-300"
         x-transition:enter-start="opacity-0 scale-95 translate-y-4"
         x-transition:enter-end="opacity-100 scale-100 translate-y-0"
-        style="position: relative; width: 90%; max-width: 400px; background: white; border-radius: 32px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); border: 1px solid var(--border); padding: 32px; text-align: center; z-index: 100001;"
+        style="position: relative; width: 90%; max-width: 400px; background: var(--surface); border-radius: 32px; box-shadow: var(--shadow-hover); border: 1px solid var(--border); padding: 32px; text-align: center; z-index: 100001;"
     >
         <!-- Large Icon -->
         <div style="width: 64px; height: 64px; border-radius: 50%; background: {{ $configs['icon_bg'] }}; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
